@@ -1,37 +1,67 @@
 import puppeteer from 'puppeteer';
-import { readFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = resolve(__dirname, '..');
-const logoPath = resolve(root, 'public', 'The Gahitwen LLC Logo 512.png');
-const outPath = resolve(root, 'public', 'og-image.png');
 
-const logoBase64 = (await readFile(logoPath)).toString('base64');
+// Chat apps cache share images by URL. When the design changes, bump the file
+// name here and in src/components/ui/Seo.tsx. Leave the old file in public/ so
+// links shared earlier keep their picture.
+const fileName = 'og-image-v2.png';
+const outPath = resolve(root, 'public', fileName);
+
+const logo = `<svg viewBox="0 0 32 32">
+  <circle cx="16" cy="16" r="16" fill="#FFC200"/>
+  <circle cx="16" cy="16" r="8" fill="#1d140f"/>
+  <circle cx="16" cy="16" r="4" fill="#FFC200"/>
+</svg>`;
 
 const html = `<!DOCTYPE html>
 <html><head><meta charset="utf-8">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
 <style>
   * { margin: 0; padding: 0; box-sizing: border-box; }
   body { width: 1200px; height: 630px; overflow: hidden; }
+  svg { display: block; width: 100%; height: 100%; }
   .card {
-    width: 1200px; height: 630px;
-    background: linear-gradient(135deg, #3B271F 0%, #2b1d18 55%, #1a1210 100%);
-    display: flex; flex-direction: column; align-items: center; justify-content: center;
-    font-family: Inter, system-ui, sans-serif; position: relative;
+    width: 1200px; height: 630px; position: relative; overflow: hidden;
+    background: #1d140f; color: #fff; font-family: Geist, system-ui, sans-serif;
   }
-  .bar { position: absolute; top: 0; left: 0; right: 0; height: 8px; background: #FFC200; }
-  .logo { width: 200px; height: 200px; object-fit: contain; margin-bottom: 32px; }
-  .title { font-size: 72px; font-weight: 700; color: #FFC200; letter-spacing: -1px; }
+  .grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(to right, rgba(255,255,255,.06) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255,255,255,.06) 1px, transparent 1px);
+    background-size: 60px 60px;
+    -webkit-mask-image: linear-gradient(to right, transparent 10%, #000 80%);
+  }
+  .mark { position: absolute; width: 640px; height: 640px; right: -210px; top: -5px; }
+  .brand {
+    position: absolute; left: 72px; top: 64px; display: flex; align-items: center; gap: 20px;
+    font-size: 44px; font-weight: 600; letter-spacing: -.03em;
+  }
+  .brand svg { width: 64px; height: 64px; }
+  h1 {
+    position: absolute; left: 72px; top: 196px;
+    font-size: 98px; line-height: 1; font-weight: 600; letter-spacing: -.045em;
+  }
+  h1 i {
+    font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.1em;
+    letter-spacing: -.015em; color: #FFC200;
+  }
+  .services {
+    position: absolute; left: 72px; bottom: 60px;
+    font-size: 38px; font-weight: 500; letter-spacing: -.02em; color: #dcd2bf;
+  }
 </style></head>
 <body>
   <div class="card">
-    <div class="bar"></div>
-    <img class="logo" src="data:image/png;base64,${logoBase64}" alt="" />
-    <div class="title">Gahitwen</div>
+    <div class="grid"></div>
+    <div class="mark">${logo}</div>
+    <div class="brand">${logo}<span>The Gahitwen</span></div>
+    <h1>Software<br>people <i>rely on</i></h1>
+    <div class="services">Apps · AI · Cybersecurity</div>
   </div>
 </body></html>`;
 
@@ -43,9 +73,21 @@ const browser = await puppeteer.launch({
 try {
   const page = await browser.newPage();
   await page.setViewport({ width: 1200, height: 630, deviceScaleFactor: 1 });
-  await page.setContent(html, { waitUntil: 'networkidle0' });
-  await page.screenshot({ path: outPath, type: 'png' });
-  console.log(`og-image written -> public/og-image.png (1200x630)`);
+  await page.setContent(html, { waitUntil: 'load' });
+  const loadedFonts = await page.evaluate(async () => {
+    await document.fonts.ready;
+    return [...document.fonts]
+      .filter((f) => f.status === 'loaded')
+      .map((f) => f.family.replace(/["']/g, ''));
+  });
+
+  if (loadedFonts.includes('Geist') && loadedFonts.includes('Instrument Serif')) {
+    await page.screenshot({ path: outPath, type: 'png' });
+    console.log(`og-image written -> public/${fileName} (1200x630)`);
+  } else {
+    // Don't replace the committed image with one in fallback fonts.
+    console.warn(`og-image: web fonts did not load, keeping the existing public/${fileName}`);
+  }
 } finally {
   await browser.close();
 }
