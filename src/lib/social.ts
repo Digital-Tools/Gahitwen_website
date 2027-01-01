@@ -1,6 +1,6 @@
 /** Official Gahitwen company social profiles (used in footer, contact, JSON-LD). */
 export const SOCIAL_LINKS = {
-  linkedin: 'https://www.linkedin.com/in/gahitwen/',
+  linkedin: 'https://www.linkedin.com/company/gahitwen/',
   instagram: 'https://www.instagram.com/gahitwen/',
   x: 'https://x.com/gahitwen',
 } as const;
