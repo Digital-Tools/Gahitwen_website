@@ -1,11 +1,34 @@
 import Seo from "../components/ui/Seo";
 import { ArrowRight } from "lucide-react";
+import { niambieLinks } from "../lib/products";
 import ProductDetail from "../components/products/ProductDetail";
 import Button from "../components/ui/Button";
 import PageHero from "../components/ui/PageHero";
 import CTASection from "../components/ui/CTASection";
 
 const products = [
+  {
+    id: "niambie",
+    title: "Niambie",
+    capability: "Business messaging on the official WhatsApp platform",
+    tagline: "The WhatsApp messages your customers act on.",
+    summary:
+      "Login codes, alerts, receipts and offers sent over WhatsApp. Businesses sign up, top up a prepaid balance with no monthly fee, and send from the dashboard or their own system through the API.",
+    pitch:
+      "Niambie gives a business WhatsApp messaging without building it. Create an account, take an API key, and follow the developer docs to send your first login code or alert. Messages go out under approved templates from Niambie's number, or from your business's own number once we have connected it with you.",
+    provesWeCanBuild: [
+      "Integration with Meta's WhatsApp Cloud API, including Embedded Signup for a client's own number",
+      "A developer API with keys, login-code verification and published documentation",
+      "Prepaid billing with mobile money and card top-ups",
+      "Marketing opt-outs that are recorded and respected on every send",
+    ],
+    salesLine:
+      "Reaching your customers on WhatsApp should take a sign-up and an API key, not an engineering project.",
+    builtFor: "business messaging",
+    icon: "message" as const,
+    websiteUrl: niambieLinks.site,
+    docsUrl: niambieLinks.docs,
+  },
   {
     id: "gahitwen-logistics",
     title: "Gahitwen Logistics",
@@ -147,7 +170,7 @@ const Products = () => {
     <>
       <Seo
         title="Products"
-        description="Evidence of what we can build: real-time logistics, multi-agent AI, compliance-grade document pipelines, fintech and private document AI — all live, in production, built by a lean team."
+        description="Evidence of what we can build: WhatsApp business messaging, real-time logistics, multi-agent AI, compliance-grade document pipelines, fintech and private document AI — all live, in production, built by a lean team."
         path="/products"
         keywords={[
           "engineering capabilities",

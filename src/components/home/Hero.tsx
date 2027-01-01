@@ -22,14 +22,14 @@ const Hero = () => {
         <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
           <motion.div {...fadeUp(0)}>
             <Link
-              to="/products/dataops-drive"
+              to="/products#niambie"
               className="group inline-flex items-center gap-2 rounded-full border border-brown-900/10 bg-white/80 py-1 pl-1 pr-3 text-sm text-brown-700 shadow-card backdrop-blur transition-colors hover:border-brown-900/20"
             >
               <span className="rounded-full bg-brown-950 px-2.5 py-0.5 font-mono text-[0.6875rem] font-medium uppercase tracking-wider text-yellow-400">
                 New
               </span>
               <span>
-                DataOps Drive<span className="hidden sm:inline"> — private AI over your archive</span>
+                Niambie<span className="hidden sm:inline"> — WhatsApp messaging for your business</span>
               </span>
               <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
             </Link>

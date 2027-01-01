@@ -4,7 +4,7 @@ import { ArrowRight, Laptop, Server, Search, Plug, Sparkles } from "lucide-react
 import SectionHeading from "../ui/SectionHeading";
 import SpotlightCard from "../ui/SpotlightCard";
 import Button from "../ui/Button";
-import { productSummaries, type ProductSummary } from "../../lib/products";
+import { niambieLinks, productSummaries, type ProductSummary } from "../../lib/products";
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
@@ -89,7 +89,10 @@ const ProductCardBody = ({ product }: { product: ProductSummary }) => (
 );
 
 const ProductsOverview = () => {
-  const [logistics, ...rest] = productSummaries.filter((p) => p.id !== "dataops-drive");
+  const [logistics, ...rest] = productSummaries.filter(
+    (p) => p.id !== "dataops-drive" && p.id !== "niambie",
+  );
+  const niambie = productSummaries.find((p) => p.id === "niambie");
   const dataops = productSummaries.find((p) => p.id === "dataops-drive");
 
   return (
@@ -113,6 +116,36 @@ const ProductsOverview = () => {
         </div>
 
         <div className="mt-12 grid grid-cols-1 gap-4 md:mt-16 md:grid-cols-2 lg:grid-cols-6">
+          {/* Niambie: open to sign-ups, so it links straight to the product */}
+          {niambie && (
+            <motion.div {...reveal(0)} className="md:col-span-2 lg:col-span-6">
+              <SpotlightCard className="flex h-full flex-col gap-8 p-7 sm:p-10 lg:flex-row lg:items-center lg:justify-between">
+                <div>
+                  <span className="inline-flex items-center gap-2 rounded-full border border-brown-900/10 px-2.5 py-1 font-mono text-[0.6875rem] uppercase tracking-wider text-brown-500">
+                    <niambie.icon size={13} />
+                    {niambie.builtFor}
+                  </span>
+                  <h3 className="mt-6 text-2xl text-brown-950 sm:text-3xl">
+                    {niambie.name}: <span className="accent text-brown-700">tell your customers on WhatsApp.</span>
+                  </h3>
+                  <p className="mt-3 max-w-xl leading-relaxed text-brown-600">{niambie.description}</p>
+                </div>
+                <div className="flex flex-shrink-0 flex-wrap gap-3">
+                  <Button href={niambieLinks.signUp}>
+                    Create an account
+                    <ArrowRight size={16} />
+                  </Button>
+                  <Button href={niambieLinks.docs} variant="outline">
+                    Docs
+                  </Button>
+                  <Button href={niambieLinks.pricing} variant="outline">
+                    Pricing
+                  </Button>
+                </div>
+              </SpotlightCard>
+            </motion.div>
+          )}
+
           {/* Feature card */}
           <motion.div {...reveal(0)} className="md:col-span-2 lg:col-span-4">
             <SpotlightCard className="grid h-full grid-cols-1 sm:grid-cols-5">

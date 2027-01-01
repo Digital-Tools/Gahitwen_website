@@ -102,6 +102,23 @@ export const clientSystems: ClientSystem[] = [
       "Branded PDF reports that match the client's exact template",
     ],
   },
+  {
+    id: "the-pulse",
+    title: "The Pulse",
+    client: {
+      name: "Watch Out",
+      logo: "/clients/watchout.png",
+      website: "https://watchout.co.tz",
+    },
+    capability: "Coaching companion app",
+    description:
+      "A mobile-first app that keeps participants engaged between coaching sessions — short lessons, workplace challenges, quick check-ins and messages from their coach.",
+    points: [
+      "Daily check-ins, weekly check-ups and practical workplace challenges",
+      "Works on weak or no connection, and syncs when back online",
+      "Coach workspace for programmes, content, participants and reports",
+    ],
+  },
 ];
 
 export const capabilitySystems: CapabilitySystem[] = [

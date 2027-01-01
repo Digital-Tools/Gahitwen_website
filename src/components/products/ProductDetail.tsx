@@ -6,6 +6,7 @@ import {
   Recycle,
   Handshake,
   Database,
+  MessageCircle,
   ExternalLink,
   ArrowRight,
   Check,
@@ -23,11 +24,12 @@ type ProductDetailProps = {
   provesWeCanBuild: string[];
   salesLine: string;
   builtFor: string;
-  icon: "truck" | "scale" | "scan" | "recycle" | "handshake" | "database";
+  icon: "truck" | "scale" | "scan" | "recycle" | "handshake" | "database" | "message";
   playStoreUrl?: string;
   appStoreUrl?: string;
   websiteUrl?: string;
   pageUrl?: string;
+  docsUrl?: string;
 };
 
 const iconMap = {
@@ -37,6 +39,7 @@ const iconMap = {
   recycle: Recycle,
   handshake: Handshake,
   database: Database,
+  message: MessageCircle,
 };
 
 // Case-study style row: identity + actions on the left, the full story on the right.
@@ -56,6 +59,7 @@ const ProductDetail = ({
   appStoreUrl,
   websiteUrl,
   pageUrl,
+  docsUrl,
 }: ProductDetailProps) => {
   const Icon = iconMap[icon];
 
@@ -130,9 +134,16 @@ const ProductDetail = ({
                 )}
               </div>
             ) : websiteUrl ? (
-              <Button href={websiteUrl} variant="secondary">
-                Visit website <ExternalLink size={15} />
-              </Button>
+              <div className="flex flex-wrap items-center gap-3">
+                <Button href={websiteUrl} variant="secondary">
+                  Visit website <ExternalLink size={15} />
+                </Button>
+                {docsUrl && (
+                  <Button href={docsUrl} variant="outline">
+                    Read the docs <ExternalLink size={15} />
+                  </Button>
+                )}
+              </div>
             ) : null}
           </div>
         </div>

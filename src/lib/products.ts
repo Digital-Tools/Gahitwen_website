@@ -1,4 +1,4 @@
-import { Truck, Scale, ScanBarcode, Recycle, Handshake, Database, type LucideIcon } from "lucide-react";
+import { Truck, Scale, ScanBarcode, Recycle, Handshake, Database, MessageCircle, type LucideIcon } from "lucide-react";
 
 // Short-form product catalogue shared by the header menu, home page and footer.
 // The long-form pitch for each product lives on the Products page.
@@ -13,7 +13,25 @@ export type ProductSummary = {
   externalUrl?: string;
 };
 
+export const niambieLinks = {
+  site: "https://niambie.gahitwen.com/en",
+  signUp: "https://niambie.gahitwen.com/en/sign-in",
+  docs: "https://niambie.gahitwen.com/en/docs",
+  pricing: "https://niambie.gahitwen.com/en/pricing",
+};
+
 export const productSummaries: ProductSummary[] = [
+  {
+    id: "niambie",
+    name: "Niambie",
+    description:
+      "WhatsApp login codes, alerts, receipts and offers for businesses. Sign up, top up and send from the dashboard or the API.",
+    builtFor: "Business messaging",
+    platforms: "Web · API",
+    icon: MessageCircle,
+    to: "/products#niambie",
+    externalUrl: niambieLinks.site,
+  },
   {
     id: "gahitwen-logistics",
     name: "Gahitwen Logistics",
