@@ -92,7 +92,7 @@ const stats = [
 const proofPoints = [
   "~63,000 documents indexed and searchable.",
   "A scanned paper letter was read back, in full, at ~93% accuracy — proof the paper is not a blocker.",
-  "Live with ChatGPT, Claude and Grok through a single secure connector.",
+  "Works with ChatGPT, Claude and Grok through a single secure connector.",
   "Search answers in one request and downloads no files to find them — fast, and cheap at scale.",
   "Access is enforced at the source: removing a person ends their AI's access on the next call.",
 ];

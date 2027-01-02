@@ -51,7 +51,7 @@ export const MODULE_OPTIONS = {
 export const USER_OPTIONS = { under20: 'Under 20', from20to100: '20 to 100', over100: 'Over 100' };
 export const SITE_OPTIONS = { one: 'One', from2to5: '2 to 5', moreThan5: 'More than 5' };
 export const CONNECTION_OPTIONS = {
-  accounting: 'QuickBooks or Xero',
+  accounting: 'Accounting software',
   mobileMoney: 'Mobile money',
   bank: 'Bank',
   machines: 'Machines',

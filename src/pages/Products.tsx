@@ -35,7 +35,7 @@ const products = [
     capability: "Real-time marketplace + trust & payments across borders",
     tagline: "Move Anything, Anytime.",
     summary:
-      "A two-sided marketplace matching cargo owners with truckers across 7 vehicle classes — live in Cameroon, Chad and Tanzania, with escrow payments, real-time GPS tracking, and KYC-style driver verification.",
+      "A two-sided marketplace matching cargo owners with truckers across 7 vehicle classes — in Cameroon, Chad and Tanzania, with escrow payments, real-time GPS tracking, and KYC-style driver verification.",
     pitch:
       "Freight matching looks simple until you have to make it safe. Gahitwen Logistics is a two-sided marketplace connecting cargo owners with truckers — across 7 vehicle classes, from a 0.2-tonne pikipiki to a 40-tonne semi-trailer — with active customers in Cameroon, Chad and Tanzania. Every driver and fleet owner goes through an admin-verification workflow before they can touch the platform. Every payment sits in escrow until delivery is confirmed. Every shipment is tracked in real time, end to end.",
     provesWeCanBuild: [
@@ -149,7 +149,7 @@ const products = [
     summary:
       "Connects the ChatGPT, Claude or Grok your team already uses to every document you have ever filed — including scanned paper — on your own infrastructure.",
     pitch:
-      "Most firms already pay for a frontier AI and still cannot find the file. DataOps Drive bridges the two: a small agent syncs the folders each laptop already works in, everything lands in your own private storage, and a single secure connector (MCP) lets ChatGPT, Claude or Grok read the archive as the signed-in person — and nobody else's files. Scanned paper is recognised into text, so the documents that block every other tool become searchable and citable. Already proven in production against an archive of ~63,000 documents at a tax advisory practice.",
+      "Most firms already pay for a frontier AI and still cannot find the file. DataOps Drive bridges the two: a small agent syncs the folders each laptop already works in, everything lands in your own private storage, and a single secure connector (MCP) lets ChatGPT, Claude or Grok read the archive as the signed-in person — and nobody else's files. Scanned paper is recognised into text, so the documents that block every other tool become searchable and citable. Already used on an archive of ~63,000 documents at a tax advisory practice.",
     provesWeCanBuild: [
       "Private document infrastructure that runs on the client's own servers",
       "Secure, per-person AI connectors built on an open standard (MCP)",
