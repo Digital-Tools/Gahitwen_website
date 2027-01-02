@@ -3,7 +3,9 @@ import Seo from '../components/ui/Seo';
 import { motion } from 'framer-motion';
 import {
   ArrowRight,
-  Code, 
+  Building2,
+  Plug,
+  Sparkles,
   Cloud, 
   Smartphone, 
   BarChart3,
@@ -22,16 +24,31 @@ import SpotlightCard from '../components/ui/SpotlightCard';
 import CTASection from '../components/ui/CTASection';
 import { organizationSchema, buildServicesSchema } from '../lib/structuredData';
 
-const services = [
+const leadServices = [
   {
     id: 'custom-software',
-    title: 'Custom Software Development',
-    description: 'We design and build custom software solutions tailored to your specific business needs. From web applications to enterprise systems, our team delivers scalable, maintainable code that drives your business forward.',
-    icon: Code,
+    title: 'Custom business systems',
+    description: 'Operations, sales, HR and finance systems built around how your company works. We agree the scope and price before we start, and the finished system is yours.',
+    icon: Building2,
   },
   {
+    id: 'ai-prototypes',
+    title: 'Make your AI-built prototype ready for daily use',
+    description: 'You have shown what you need. We take that prototype and make it secure, tested, documented and able to grow with the business.',
+    icon: Sparkles,
+  },
+  {
+    id: 'integrations',
+    title: 'Connect the tools you already use',
+    description: 'Keep the tools that work, such as QuickBooks. We connect them so you do not have to copy information from one to another.',
+    icon: Plug,
+  },
+];
+
+const services = [
+  {
     id: 'cloud-devops',
-    title: 'Cloud & DevOps Solutions',
+    title: 'Cloud & DevOps',
     description: 'Optimize your infrastructure with our cloud expertise and DevOps practices. We help you migrate to the cloud, implement CI/CD pipelines, and ensure your systems are scalable, reliable, and secure.',
     icon: Cloud,
   },
@@ -50,12 +67,12 @@ const services = [
   {
     id: 'database-management',
     title: 'Database Management & Optimization',
-    description: 'Ensure your data is structured, secure, and performing optimally. We design, implement, and optimize database solutions that scale with your business and provide reliable access to your critical information.',
+    description: 'Ensure your data is structured, secure, and performing optimally. We design, implement, and optimize databases that scale with your business and provide reliable access to your critical information.',
     icon: Database,
   },
   {
     id: 'security-solutions',
-    title: 'Security Solutions & Compliance',
+    title: 'Security & Compliance',
     description: 'Protect your digital assets with our comprehensive security services. We help you identify vulnerabilities, implement robust security measures, and ensure compliance with relevant regulations and standards.',
     icon: ShieldCheck,
   },
@@ -99,7 +116,7 @@ const cybersecurityServices = [
   },
 ];
 
-const servicesSchema = buildServicesSchema([...services, ...cybersecurityServices]);
+const servicesSchema = buildServicesSchema([...leadServices, ...services, ...cybersecurityServices]);
 
 const Services = () => {
 
@@ -107,24 +124,11 @@ const Services = () => {
     <>
       <Seo
         title="Services"
-        description="Explore the technology and cybersecurity services offered by The Gahitwen LLC — custom software, cloud & DevOps, data & AI, penetration testing, managed security (SOC/MSSP), incident response, and security consulting."
+        description="Custom business systems, making AI-built prototypes ready for daily use, and connecting the tools you already use. Also cloud, mobile, data and cybersecurity services."
         path="/services"
-        keywords={[
-          'cybersecurity services',
-          'penetration testing',
-          'managed security',
-          'SOC',
-          'MSSP',
-          'cloud security',
-          'incident response',
-          'security consulting',
-          'custom software development',
-          'cloud and devops',
-          'The Gahitwen LLC',
-        ]}
         jsonLd={[organizationSchema, servicesSchema]}
       />
-      
+
       <PageHero
         eyebrow="Services"
         title={
@@ -132,10 +136,10 @@ const Services = () => {
             Our <span className="accent">services</span>
           </>
         }
-        subtitle="We provide comprehensive technology solutions to help businesses innovate, grow, and stay ahead of the competition."
+        subtitle="We build business systems you own, make AI-built prototypes ready for daily use, and connect the tools you already have."
       >
         <Button to="/quote" size="lg">
-          Get a Quote
+          Request a discovery session
           <ArrowRight size={18} />
         </Button>
         <Button href="#cybersecurity" variant="outline" size="lg">
@@ -143,6 +147,28 @@ const Services = () => {
           Cybersecurity
         </Button>
       </PageHero>
+
+      <section className="px-4 pb-12 sm:px-6 lg:px-8">
+        <div className="container mx-auto grid grid-cols-1 gap-4 lg:grid-cols-3">
+          {leadServices.map((service) => (
+            <div key={service.id} id={service.id} className="scroll-mt-28">
+              <SpotlightCard className="flex h-full flex-col p-8">
+                <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-brown-950 text-yellow-400">
+                  <service.icon size={22} />
+                </span>
+                <h2 className="mt-7 text-2xl text-brown-950">{service.title}</h2>
+                <p className="mt-3 flex-grow leading-relaxed text-brown-600">{service.description}</p>
+                <div className="mt-6 border-t border-brown-900/10 pt-5">
+                  <Link to="/quote" className="inline-flex items-center gap-1.5 text-sm font-medium text-brown-950">
+                    Request a discovery session
+                    <ArrowRight size={15} />
+                  </Link>
+                </div>
+              </SpotlightCard>
+            </div>
+          ))}
+        </div>
+      </section>
 
       <section className="px-4 pb-24 sm:px-6 md:pb-32 lg:px-8">
         <div className="container mx-auto">
@@ -164,7 +190,7 @@ const Services = () => {
                     </span>
                     <span className="font-mono text-xs text-brown-300">0{index + 1}</span>
                   </div>
-                  <h2 className="mt-7 text-2xl text-brown-950">{service.title}</h2>
+                  <h3 className="mt-7 text-2xl text-brown-950">{service.title}</h3>
                   <p className="mt-3 flex-grow leading-relaxed text-brown-600">{service.description}</p>
                   {service.id === 'data-analytics' && (
                     <Link
@@ -176,10 +202,10 @@ const Services = () => {
                   )}
                   <div className="mt-6 border-t border-brown-900/10 pt-5">
                     <Link
-                      to={`/quote?service=${service.id}`}
+                      to="/contact?subject=Service%20Request"
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-brown-950"
                     >
-                      Get a quote
+                      Ask about this
                       <ArrowRight size={15} className="transition-transform duration-300 group-hover/spot:translate-x-1" />
                     </Link>
                   </div>
@@ -227,10 +253,10 @@ const Services = () => {
                   <p className="mt-3 flex-grow leading-relaxed text-white/55">{service.description}</p>
                   <div className="mt-6 border-t border-white/10 pt-5">
                     <Link
-                      to={`/quote?service=${service.id}`}
+                      to="/contact?subject=Security%20Consultation"
                       className="inline-flex items-center gap-1.5 text-sm font-medium text-white"
                     >
-                      Get a quote
+                      Ask about this
                       <ArrowRight size={15} className="transition-transform duration-300 group-hover/spot:translate-x-1" />
                     </Link>
                   </div>
@@ -239,13 +265,10 @@ const Services = () => {
             ))}
           </div>
 
-          <div className="mt-12 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button to={`/quote?service=${cybersecurityServices[0].id}`} size="lg">
-              Get a Quote
-              <ArrowRight size={18} />
-            </Button>
-            <Button to="/contact?subject=Security%20Consultation" size="lg" variant="outlineOnDark">
+          <div className="mt-12 flex justify-center">
+            <Button to="/contact?subject=Security%20Consultation" size="lg">
               Talk to a Security Expert
+              <ArrowRight size={18} />
             </Button>
           </div>
         </div>
@@ -254,10 +277,10 @@ const Services = () => {
       <CTASection
         title={
           <>
-            Ready to transform <span className="accent text-yellow-400">your business?</span>
+            Bring us the problem that <span className="accent text-yellow-400">keeps coming back.</span>
           </>
         }
-        subtitle="Contact us today to discuss how our services can help you achieve your technology goals."
+        subtitle="In one hour we will work out what is causing it and whether software is the right fix. If it is not, we will say so."
         secondary={{ label: 'Get in Touch', to: '/contact' }}
       />
     </>

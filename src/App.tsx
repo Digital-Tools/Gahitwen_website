@@ -7,6 +7,7 @@ import DataOpsDrive from './pages/DataOpsDrive';
 import Systems from './pages/Systems';
 import Services from './pages/Services';
 import Quote from './pages/Quote';
+import Pricing from './pages/Pricing';
 import Team from './pages/Team';
 import Contact from './pages/Contact';
 import Privacy from './pages/Privacy';
@@ -26,6 +27,7 @@ function App() {
           <Route path="/products/dataops-drive" element={<DataOpsDrive />} />
           <Route path="/systems" element={<Systems />} />
           <Route path="/services" element={<Services />} />
+          <Route path="/pricing" element={<Pricing />} />
           <Route path="/quote" element={<Quote />} />
           <Route path="/team" element={<Team />} />
           <Route path="/contact" element={<Contact />} />

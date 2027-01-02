@@ -91,10 +91,6 @@ const ProductDetail = ({
             <span className="rounded-full border border-brown-900/10 bg-white px-3 py-1 font-mono text-[0.6875rem] uppercase tracking-wider text-brown-600">
               {builtFor}
             </span>
-            <span className="inline-flex items-center gap-1.5 rounded-full bg-green-500/10 px-3 py-1 font-mono text-[0.6875rem] uppercase tracking-wider text-green-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-green-500" aria-hidden="true" />
-              Live
-            </span>
           </div>
 
           <div className="mt-8">

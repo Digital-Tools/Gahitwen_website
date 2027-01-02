@@ -1,27 +1,37 @@
 import { motion } from "framer-motion";
-import { ClipboardList, FileText, Rocket, ShieldCheck } from "lucide-react";
+import { ClipboardList, MessagesSquare, FileText, MapPin, Rocket, KeyRound } from "lucide-react";
 import SectionHeading from "../ui/SectionHeading";
 
 const steps = [
   {
-    title: "Share your scope",
-    body: "Tell us the service, engagement size and timeline through the quote form — or just talk to the team.",
+    title: "Tell us about the problem",
+    body: "Fill in a short form. We reply either way.",
     icon: ClipboardList,
   },
   {
-    title: "Get a tailored quote",
-    body: "We review the full scope of your project and follow up with a tailored quote within 1–2 business days.",
+    title: "Discovery session",
+    body: "One hour online with the people who feel the problem every day.",
+    icon: MessagesSquare,
+  },
+  {
+    title: "Discovery brief",
+    body: "A short document with the problem as we understand it, what we would build, a price range and a timeline. It is yours to keep, even if you hire someone else.",
     icon: FileText,
   },
   {
-    title: "Build & ship",
-    body: "A small team designs and ships to production — the same rigor behind our own live products.",
+    title: "On-site study",
+    body: "For projects going ahead, we visit, watch how the work is done and agree the final scope. This is paid, and credited to your project.",
+    icon: MapPin,
+  },
+  {
+    title: "Build and demo",
+    body: "You see working software throughout and correct us early.",
     icon: Rocket,
   },
   {
-    title: "Run & secure",
-    body: "Cloud, DevOps and cybersecurity services keep what we built running and protected after launch.",
-    icon: ShieldCheck,
+    title: "Handover",
+    body: "We move in your data, train your team and hand over the system.",
+    icon: KeyRound,
   },
 ];
 
@@ -30,17 +40,15 @@ const Process = () => {
     <section className="border-y border-brown-900/10 bg-sand-100/70 px-4 py-24 sm:px-6 md:py-32 lg:px-8">
       <div className="container mx-auto">
         <SectionHeading
-          eyebrow="How we engage"
           title={
             <>
-              From first message to <span className="accent">production</span>
+              How it <span className="accent">works</span>
             </>
           }
-          subtitle="No bloated discovery phases. A clear path from your scope to software real users depend on."
           centered
         />
 
-        <ol className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+        <ol className="relative grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
           {steps.map((step, index) => (
             <motion.li
               key={step.title}
@@ -61,6 +69,12 @@ const Process = () => {
             </motion.li>
           ))}
         </ol>
+
+        <p className="mx-auto mt-8 max-w-2xl text-center leading-relaxed text-brown-700">
+          <strong className="font-semibold text-brown-950">Smaller jobs:</strong> To automate a few
+          tasks, describe them in the form. We reply with a fixed quote and do the work online, without
+          a discovery session or site visit.
+        </p>
       </div>
     </section>
   );

@@ -1,5 +1,4 @@
 import Marquee from "../ui/Marquee";
-import NumberTicker from "../ui/NumberTicker";
 import { clientSystems } from "../../lib/systems";
 
 // One entry per client, in first-seen order.
@@ -7,14 +6,9 @@ const clients = clientSystems
   .map((system) => system.client)
   .filter((client, index, all) => all.findIndex((c) => c.name === client.name) === index);
 
-const stats = [
-  { value: 50, suffix: "+", label: "Products & systems shipped" },
-  { value: 63000, prefix: "~", label: "Documents indexed by DataOps Drive" },
-];
-
 const LogoCloud = () => {
   return (
-    <section className="px-4 pt-24 pb-8 sm:px-6 md:pt-32 lg:px-8">
+    <section className="px-4 pt-20 pb-8 sm:px-6 md:pt-24 lg:px-8">
       <div className="container mx-auto">
         <p className="text-center font-mono text-xs uppercase tracking-[0.16em] text-brown-500">
           Systems built for teams at
@@ -41,20 +35,6 @@ const LogoCloud = () => {
             </a>
           ))}
         </Marquee>
-
-        <dl className="mx-auto mt-20 grid max-w-4xl grid-cols-2 overflow-hidden rounded-3xl border border-brown-900/10 bg-white/60">
-          {stats.map((stat, index) => (
-            <div
-              key={stat.label}
-              className={`flex flex-col-reverse p-5 sm:p-8 ${index > 0 ? "border-l border-brown-900/10" : ""}`}
-            >
-              <dt className="mt-2 text-sm leading-snug text-brown-600">{stat.label}</dt>
-              <dd className="text-3xl font-semibold tracking-[-0.04em] text-brown-950 sm:text-5xl">
-                <NumberTicker value={stat.value} prefix={stat.prefix} suffix={stat.suffix} />
-              </dd>
-            </div>
-          ))}
-        </dl>
       </div>
     </section>
   );

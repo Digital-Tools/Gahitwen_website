@@ -92,7 +92,7 @@ const stats = [
 const proofPoints = [
   "~63,000 documents indexed and searchable.",
   "A scanned paper letter was read back, in full, at ~93% accuracy — proof the paper is not a blocker.",
-  "Live with ChatGPT, Claude and Grok through a single secure connector.",
+  "Works with ChatGPT, Claude and Grok through a single secure connector.",
   "Search answers in one request and downloads no files to find them — fast, and cheap at scale.",
   "Access is enforced at the source: removing a person ends their AI's access on the next call.",
 ];
@@ -104,7 +104,6 @@ type PricingOption = {
   name: string;
   price: string;
   unit: string;
-  usd: string;
   note: string;
   features: string[];
   cta: string;
@@ -117,7 +116,6 @@ const pricing: PricingOption[] = [
     name: "DataOps Monthly",
     price: "TZS 2,900,000",
     unit: "/ month",
-    usd: "~USD 1,074",
     note: "12-month minimum",
     features: [
       "Up to 15 users — start with 10",
@@ -132,7 +130,6 @@ const pricing: PricingOption[] = [
     name: "DataOps One-off",
     price: "TZS 48,000,000",
     unit: "one-off",
-    usd: "~USD 17,780",
     note: "You own it",
     features: [
       "Up to 15 users",
@@ -148,7 +145,6 @@ const pricing: PricingOption[] = [
     name: "Agent Harness",
     price: "TZS 39,000,000",
     unit: "one-off add-on",
-    usd: "~USD 14,440",
     note: "Perpetual, up to 25 users",
     features: [
       "Extra user: TZS 700,000 each",
@@ -543,7 +539,7 @@ const DataOpsDrive = () => {
                     {option.price}
                   </p>
                   <p className="text-sm text-brown-500 mt-1">
-                    {option.unit} · {option.usd}
+                    {option.unit}
                   </p>
 
                   <ul className="space-y-2 mt-5 mb-6">

@@ -10,33 +10,25 @@ const Quote = () => {
   return (
     <>
       <Seo
-        title="Get a Quote"
-        description="Request a tailored quote from The Gahitwen LLC for custom software, cloud & DevOps, data & AI, and cybersecurity services. We review your scope and follow up within 1–2 business days."
+        title="Request a discovery session"
+        description="Tell us what is going wrong. We offer free discovery sessions for full-system projects that qualify, and fixed quotes for smaller jobs."
         path="/quote"
-        keywords={[
-          'get a quote',
-          'software development quote',
-          'cybersecurity quote',
-          'international rates',
-          'project estimate',
-          'The Gahitwen LLC',
-        ]}
         jsonLd={[organizationSchema]}
       />
 
       <PageHero
-        eyebrow="Reply within 1–2 business days"
+        eyebrow="Discovery session or fixed quote"
         title={
           <>
-            Get a <span className="accent">quote</span>
+            Request a <span className="accent">discovery session</span>
           </>
         }
-        subtitle="Tell us what you need. We'll review the full scope of your project and follow up with a tailored quote within 1–2 business days."
+        subtitle="Tell us what is going wrong. For full systems, we offer a limited number of free discovery sessions each month, so we can prepare properly for each one. For smaller jobs, we reply with a fixed quote."
       />
 
       <section className="px-4 pb-24 sm:px-6 md:pb-32 lg:px-8">
         <div className="container mx-auto max-w-6xl">
-          {/* Remount when ?service= changes so the preset applies. */}
+          {/* Remount when the query changes so the estimator answers apply. */}
           <QuoteForm key={search} />
         </div>
       </section>

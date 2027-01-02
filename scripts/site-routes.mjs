@@ -5,6 +5,7 @@ export const SITE_ROUTES = [
   { path: '/products/dataops-drive', changefreq: 'monthly', priority: '0.9' },
   { path: '/systems', changefreq: 'monthly', priority: '0.8' },
   { path: '/services', changefreq: 'monthly', priority: '0.8' },
+  { path: '/pricing', changefreq: 'monthly', priority: '0.9' },
   { path: '/quote', changefreq: 'monthly', priority: '0.9' },
   { path: '/team', changefreq: 'monthly', priority: '0.6' },
   { path: '/contact', changefreq: 'monthly', priority: '0.8' },

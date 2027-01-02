@@ -8,7 +8,7 @@ const root = resolve(__dirname, '..');
 // Chat apps cache share images by URL. When the design changes, bump the file
 // name here and in src/components/ui/Seo.tsx. Leave the old file in public/ so
 // links shared earlier keep their picture.
-const fileName = 'og-image-v2.png';
+const fileName = 'og-image-v3.png';
 const outPath = resolve(root, 'public', fileName);
 
 const logo = `<svg viewBox="0 0 32 32">
@@ -44,7 +44,7 @@ const html = `<!DOCTYPE html>
   .brand svg { width: 64px; height: 64px; }
   h1 {
     position: absolute; left: 72px; top: 196px;
-    font-size: 98px; line-height: 1; font-weight: 600; letter-spacing: -.045em;
+    font-size: 92px; line-height: 1; font-weight: 600; letter-spacing: -.045em;
   }
   h1 i {
     font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 1.1em;
@@ -60,8 +60,8 @@ const html = `<!DOCTYPE html>
     <div class="grid"></div>
     <div class="mark">${logo}</div>
     <div class="brand">${logo}<span>The Gahitwen</span></div>
-    <h1>Software<br>people <i>rely on</i></h1>
-    <div class="services">Apps · AI · Cybersecurity</div>
+    <h1>Business systems,<br><i>owned by you</i></h1>
+    <div class="services">Custom systems for East African companies</div>
   </div>
 </body></html>`;
 

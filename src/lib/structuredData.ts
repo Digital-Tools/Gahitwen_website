@@ -9,7 +9,7 @@ export const organizationSchema = {
   url: SITE_URL,
   logo: `${SITE_URL}/favicon.svg`,
   description:
-    'The Gahitwen LLC delivers innovative tech solutions, from custom software and cloud engineering to cybersecurity services.',
+    'The Gahitwen LLC designs and builds custom business systems for established companies in East Africa, which the client owns.',
   email: 'info@gahitwen.com',
   telephone: '+1-302-607-5297',
   sameAs: SOCIAL_SAME_AS,
