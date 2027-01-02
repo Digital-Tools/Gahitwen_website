@@ -63,7 +63,7 @@ const Team = () => {
     <>
       <Seo
         title="Our Team"
-        description="Meet the talented team behind The Gahitwen LLC's innovative technology solutions and services."
+        description="Meet the talented team behind The Gahitwen LLC's software and services."
         path="/team"
       />
       

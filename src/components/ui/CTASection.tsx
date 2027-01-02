@@ -13,7 +13,7 @@ type CTASectionProps = {
   title: ReactNode;
   subtitle?: ReactNode;
   primary?: CTAAction;
-  secondary?: CTAAction;
+  secondary?: CTAAction | null;
   footnote?: ReactNode;
 };
 
@@ -21,7 +21,7 @@ type CTASectionProps = {
 const CTASection = ({
   title,
   subtitle,
-  primary = { label: 'Get a Quote', to: '/quote' },
+  primary = { label: 'Request a discovery session', to: '/quote' },
   secondary = { label: 'Talk to the Team', to: '/contact' },
   footnote,
 }: CTASectionProps) => {
@@ -50,7 +50,7 @@ const CTASection = ({
             </p>
           )}
           <div className="mt-10 flex flex-col justify-center gap-3 sm:flex-row">
-            <Button to={primary.to} size="lg" onClick={primary.onClick}>
+            <Button to={primary.to} size="lg" onClick={primary.onClick} className="!px-5 sm:!px-6">
               {primary.label}
               <ArrowRight size={18} className="transition-transform group-hover/btn:translate-x-0.5" />
             </Button>

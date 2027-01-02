@@ -2,7 +2,7 @@ import { Helmet } from 'react-helmet-async';
 
 const SITE_NAME = 'The Gahitwen LLC';
 const SITE_URL = 'https://gahitwen.com';
-const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image-v2.png`;
+const DEFAULT_OG_IMAGE = `${SITE_URL}/og-image-v3.png`;
 const OG_IMAGE_WIDTH = 1200;
 const OG_IMAGE_HEIGHT = 630;
 
@@ -23,7 +23,8 @@ const Seo = ({
   ogType = 'website',
   jsonLd,
 }: SeoProps) => {
-  const fullTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
+  // Titles that already name the company are used as written.
+  const fullTitle = title.includes('Gahitwen') ? title : `${title} | ${SITE_NAME}`;
   const canonicalUrl = `${SITE_URL}${path}`;
   const structuredData = jsonLd
     ? Array.isArray(jsonLd)
@@ -47,7 +48,7 @@ const Seo = ({
       <meta property="og:image" content={DEFAULT_OG_IMAGE} />
       <meta property="og:image:width" content={String(OG_IMAGE_WIDTH)} />
       <meta property="og:image:height" content={String(OG_IMAGE_HEIGHT)} />
-      <meta property="og:image:alt" content="The Gahitwen: software people rely on. Apps, AI and cybersecurity." />
+      <meta property="og:image:alt" content="The Gahitwen: business systems built around your company, and owned by your company." />
       <meta name="twitter:card" content="summary_large_image" />
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />

@@ -12,7 +12,7 @@ const Contact = () => {
     <>
       <Seo
         title="Contact Us"
-        description="Get in touch with The Gahitwen LLC. We're here to answer your questions and discuss how our technology solutions can help your business."
+        description="Get in touch with The Gahitwen LLC. We're here to answer your questions and discuss what your business needs."
         path="/contact"
       />
 

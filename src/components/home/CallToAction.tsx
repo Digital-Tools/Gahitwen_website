@@ -5,11 +5,11 @@ const CallToAction = () => {
     <CTASection
       title={
         <>
-          Small team. Production-grade complexity.{" "}
-          <span className="accent text-yellow-400">Real users, right now.</span>
+          Bring us the problem that <span className="accent text-yellow-400">keeps coming back.</span>
         </>
       }
-      subtitle="We're not a studio that ships prototypes — every product we build is live, handling real transactions, for real people, today. Let's talk about what we can build for you."
+      subtitle="In one hour we will work out what is causing it and whether software is the right fix. If it is not, we will say so."
+      secondary={null}
     />
   );
 };

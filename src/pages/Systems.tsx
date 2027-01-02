@@ -11,31 +11,22 @@ const Systems = () => {
   return (
     <>
       <Seo
-        title="Systems"
-        description="Production systems and AI capabilities we designed and shipped — from client platforms spanning sales, membership, operations and compliance to standalone AI and data systems."
+        title="Work"
+        description="Client systems we designed and built for sales, membership, operations, compliance and coaching, and other AI and data systems we have engineered."
         path="/systems"
-        keywords={[
-          "client systems",
-          "custom software",
-          "enterprise platform",
-          "workflow software",
-          "AI systems",
-          "document AI",
-          "The Gahitwen LLC",
-        ]}
       />
 
       <PageHero
-        eyebrow="What we build"
+        eyebrow="Work"
         title={
           <>
-            Systems we've <span className="accent">built</span>
+            Work we have <span className="accent">done</span>
           </>
         }
-        subtitle="Production platforms and AI systems we designed and shipped — from client platforms to standalone engineering builds."
+        subtitle="Systems we designed and built for our clients, and AI and data systems we have engineered."
       >
         <Button to="/quote" size="lg">
-          Get a Quote
+          Request a discovery session
           <ArrowRight size={18} />
         </Button>
         <Button href="#capabilities" variant="outline" size="lg">

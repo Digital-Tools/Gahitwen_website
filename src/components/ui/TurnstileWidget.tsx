@@ -37,7 +37,9 @@ const TurnstileWidget = ({ sitekey, onVerify, theme = 'light', resetKey = 0 }: T
   const containerRef = useRef<HTMLDivElement>(null);
   const widgetIdRef = useRef<string | null>(null);
   const onVerifyRef = useRef(onVerify);
-  onVerifyRef.current = onVerify;
+  useEffect(() => {
+    onVerifyRef.current = onVerify;
+  }, [onVerify]);
 
   const renderWidget = useCallback(() => {
     if (!containerRef.current || !window.turnstile) return;

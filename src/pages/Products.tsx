@@ -170,7 +170,7 @@ const Products = () => {
     <>
       <Seo
         title="Products"
-        description="Evidence of what we can build: WhatsApp business messaging, real-time logistics, multi-agent AI, compliance-grade document pipelines, fintech and private document AI — all live, in production, built by a lean team."
+        description="Evidence of what we can build: WhatsApp business messaging, real-time logistics, multi-agent AI, compliance-grade document pipelines, fintech and private document AI — built by a small team."
         path="/products"
         keywords={[
           "engineering capabilities",
@@ -186,16 +186,16 @@ const Products = () => {
       />
 
       <PageHero
-        eyebrow="Built by a small team. Running at real scale."
+        eyebrow="Products"
         title={
           <>
-            Built. Live. <span className="accent">Running.</span>
+            Products we have <span className="accent">built</span>
           </>
         }
-        subtitle="Real customer experience starts here. Every product below is in production — and each one is proof of what we can build for you."
+        subtitle="Our own products, and what each one shows we can build for you."
       >
         <Button to="/quote" size="lg">
-          Get a Quote
+          Request a discovery session
           <ArrowRight size={18} />
         </Button>
         <Button to="/contact" variant="outline" size="lg">
@@ -234,11 +234,10 @@ const Products = () => {
       <CTASection
         title={
           <>
-            Small team. Production-grade complexity.{" "}
-            <span className="accent text-yellow-400">Real users, right now.</span>
+            Bring us the problem that <span className="accent text-yellow-400">keeps coming back.</span>
           </>
         }
-        subtitle="We're not a studio that ships prototypes — every product above is live, handling real transactions, for real people, today. The same rigor we bring to client work."
+        subtitle="In one hour we will work out what is causing it and whether software is the right fix. If it is not, we will say so."
       />
     </>
   );

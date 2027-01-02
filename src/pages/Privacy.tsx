@@ -26,7 +26,7 @@ const Privacy = () => {
               
               <h2>Introduction</h2>
               <p>
-                The Gahitwen LLC ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our mobile applications, or engage with our services. As a provider of diverse software solutions, including logistics and operational management tools, we are committed to being transparent about the data we collect to provide and improve our services.
+                The Gahitwen LLC ("we," "our," or "us") is committed to protecting your privacy. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website, use our mobile applications, or engage with our services. As a provider of software products, including logistics and operational management tools, we are committed to being transparent about the data we collect to provide and improve our services.
               </p>
               
               <h2>Information We Collect</h2>

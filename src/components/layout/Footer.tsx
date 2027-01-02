@@ -10,10 +10,11 @@ import { productSummaries } from "../../lib/products";
 const companyLinks = [
   { to: "/", label: "Home" },
   { to: "/products", label: "Products" },
-  { to: "/systems", label: "Systems" },
+  { to: "/systems", label: "Work" },
   { to: "/services", label: "Services" },
+  { to: "/pricing", label: "Pricing" },
   { to: "/services#cybersecurity", label: "Cybersecurity" },
-  { to: "/quote", label: "Get a Quote" },
+  { to: "/quote", label: "Request a discovery session" },
   { to: "/contact", label: "Contact" },
 ];
 
@@ -46,7 +47,7 @@ const Footer = () => {
           <div className="col-span-2 md:col-span-4">
             <Logo invert />
             <p className="mt-5 max-w-xs text-[0.9375rem] leading-relaxed text-white/55">
-              Small team. Production-grade systems. Real users, right now.
+              Custom business systems for companies in East Africa, owned by the client.
             </p>
             <div className="mt-6 flex gap-2">
               {socials.map(({ href, label, Icon }) => (
@@ -117,10 +118,6 @@ const Footer = () => {
               Some processing may use secure external servers. We never share
               personal data.
             </p>
-            <span className="mt-6 inline-flex items-center gap-2 rounded-full border border-white/10 px-3 py-1.5 text-xs text-white/60">
-              <span className="h-1.5 w-1.5 rounded-full bg-green-500 animate-pulse-dot" aria-hidden="true" />
-              All products live
-            </span>
           </div>
         </div>
 

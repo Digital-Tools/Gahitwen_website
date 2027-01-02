@@ -11,15 +11,15 @@ const ClientWork = () => {
           <SectionHeading
             title={
               <>
-                Private systems. <span className="accent">Real proof</span> of what we build.
+                Work we have <span className="accent">done</span>
               </>
             }
-            eyebrow="Selected client work"
-            subtitle="A selection of production systems we designed and shipped for our clients."
+            eyebrow="Client work"
+            subtitle="Systems we designed and built for our clients."
             className="!mb-0"
           />
           <Button to="/systems" variant="outline" className="self-start md:self-auto">
-            View all systems
+            See all our work
             <ArrowRight size={16} />
           </Button>
         </div>
